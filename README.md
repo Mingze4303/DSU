@@ -60,3 +60,42 @@ public:
 ```
 
 ### 路径压缩
+```cpp
+class DSU
+{
+private:
+	vector <int> parent;
+	vector <int> sz;
+	int cnt = 0;
+public:
+	DSU(int n) : parent(n), sz(n, 1), cnt(n)
+	{
+		for (int i = 0; i < n; i++)
+			parent[i] = i;
+	}
+
+	int find(int x)
+	{
+		if (parent[x] == x)
+			return x;
+		return parent[x] = find(parent[x]);
+	}
+
+	void unite(int x, int y)
+	{
+		int rx = find(x);
+		int ry = find(y);
+		if (rx == ry)
+			return;
+		if (sz[rx] < sz[ry])
+			swap(rx, ry);
+		sz[rx] += sz[ry];
+		parent[ry] = rx;
+		cnt--;
+	}
+
+	bool same(int x, int y) { return find(x) == find(y); }
+	int size_of(int x) { return sz[find(x)]; }
+	int sets_num() const { return cnt; }
+};
+```
